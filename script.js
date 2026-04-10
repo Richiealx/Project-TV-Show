@@ -159,7 +159,7 @@ function renderEpisodesView(rootElem) {
   const selectedShowHeading = document.createElement("h2");
   selectedShowHeading.className = "selected-show-title";
   selectedShowHeading.textContent = selectedShow
-    ? `${selectedShow.name} Episodes`
+    ? `Episodes for ${selectedShow.name}`
     : "Episodes";
 
   rootElem.append(backLink, selectedShowHeading);
