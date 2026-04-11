@@ -14,7 +14,11 @@ body {
 h1 {
   text-align: center;
   margin-bottom: 24px;
-  color: #222;
+}
+
+.selected-show-title {
+  margin-top: 10px;
+  margin-bottom: 20px;
 }
 
 .controls {
@@ -30,7 +34,7 @@ h1 {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  min-width: 220px;
+  min-width: 280px;
   flex: 1;
 }
 
@@ -51,12 +55,14 @@ h1 {
   font-weight: bold;
 }
 
+.show-container,
 .episode-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 20px;
 }
 
+.show-card,
 .episode-card {
   background-color: #ffffff;
   border: 1px solid #ddd;
@@ -65,13 +71,7 @@ h1 {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
-.episode-card h2 {
-  font-size: 1.1rem;
-  margin-top: 0;
-  margin-bottom: 12px;
-  color: #222;
-}
-
+.show-card img,
 .episode-card img {
   width: 100%;
   height: auto;
@@ -80,9 +80,51 @@ h1 {
   margin-bottom: 12px;
 }
 
+.show-card p,
 .episode-card p {
   line-height: 1.5;
-  color: #222;
+}
+
+.show-title-button {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-bottom: 12px;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #0056b3;
+  cursor: pointer;
+  text-align: left;
+}
+
+.show-title-button:hover,
+.show-title-button:focus {
+  text-decoration: underline;
+}
+
+.episodes-navigation {
+  margin-bottom: 16px;
+}
+
+.back-link {
+  display: inline-block;
+  background-color: #0056b3;
+  color: #ffffff;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+}
+
+.back-link:hover,
+.back-link:focus {
+  background-color: #003f85;
+  text-decoration: none;
+}
+
+.message-text {
+  font-size: 1.1rem;
+  margin-top: 20px;
 }
 
 .source-text {
