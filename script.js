@@ -150,11 +150,18 @@ function renderShowsView(rootElem) {
 }
 
 function renderEpisodesView(rootElem) {
-  const backLink = document.createElement("button");
-  backLink.type = "button";
-  backLink.className = "back-button";
+  const navigationWrapper = document.createElement("nav");
+  navigationWrapper.className = "episodes-navigation";
+  navigationWrapper.setAttribute("aria-label", "Episode view navigation");
+
+  const backLink = document.createElement("a");
+  backLink.href = "#";
+  backLink.className = "back-link";
   backLink.textContent = "← Back to shows";
+  backLink.setAttribute("aria-label", "Go back to the shows listing");
   backLink.addEventListener("click", handleBackToShows);
+
+  navigationWrapper.appendChild(backLink);
 
   const selectedShowHeading = document.createElement("h2");
   selectedShowHeading.className = "selected-show-title";
@@ -162,7 +169,7 @@ function renderEpisodesView(rootElem) {
     ? `Episodes for ${selectedShow.name}`
     : "Episodes";
 
-  rootElem.append(backLink, selectedShowHeading);
+  rootElem.append(navigationWrapper, selectedShowHeading);
 
   if (isLoadingEpisodes) {
     rootElem.appendChild(createMessage("Loading episodes, please wait..."));
@@ -324,7 +331,8 @@ function handleEpisodeSelect(event) {
   renderPage();
 }
 
-function handleBackToShows() {
+function handleBackToShows(event) {
+  event.preventDefault();
   currentView = "shows";
   selectedEpisodeId = "all";
   episodeSearchTerm = "";
